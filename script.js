@@ -138,6 +138,39 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCssMarquee(".interior-scroll-container", 40); // 40s duration
   // (Marquee setup removed for Split Layout - replaced by vertical flow)
 
+  // =========================================
+  // LOAD NEWSLETTER COMPONENT
+  // =========================================
+  const newsletterContainer = document.getElementById('newsletter-container');
+  if (newsletterContainer) {
+    fetch('newsletter.html')
+      .then(response => response.text())
+      .then(html => {
+        newsletterContainer.innerHTML = html;
+        // Re-run observer on newly injected elements wrapper
+        const newReveals = newsletterContainer.querySelectorAll('.reveal');
+        if (typeof revealObserver !== 'undefined' && newReveals.length > 0) {
+            newReveals.forEach(el => revealObserver.observe(el));
+        }
+        
+        // Make sure only valid months for the current year are showing
+        if (typeof filterMonthsForYear === 'function') {
+            const currentYear = new Date().getFullYear();
+            filterMonthsForYear(currentYear);
+        }
+        
+        // Start image rotation logic if multiple images exist
+        if (typeof startImageRotation === 'function') {
+            startImageRotation();
+        }
+        
+        // Initialize the newsletter modal
+        if (typeof initializeNewsletterModal === 'function') {
+            initializeNewsletterModal();
+        }
+      })
+      .catch(err => console.error('Failed to load newsletter:', err));
+  }
 });
 
 function copyLink() {
@@ -476,3 +509,258 @@ function drawRoad() {
 window.addEventListener('load', drawRoad);
 window.addEventListener('resize', drawRoad);
 setTimeout(drawRoad, 500); 
+
+// =========================================
+// NEWSLETTER LOGIC 
+// =========================================
+function toggleYearDropdown() {
+  const dropdown = document.getElementById('yearDropdown');
+  if (dropdown) {
+      dropdown.classList.toggle('show');
+  }
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const dropdown = document.getElementById('yearDropdown');
+  if (dropdown && dropdown.classList.contains('show')) {
+      const isClickInside = e.target.closest('.year-dropdown-container');
+      if (!isClickInside) {
+          dropdown.classList.remove('show');
+      }
+  }
+});
+
+function filterMonthsForYear(selectedYear) {
+  const cards = document.querySelectorAll('#months-container .newsletter-card');
+  const currentDate = new Date();
+  const currentYear = currentDate.getFullYear();
+  const currentMonth = currentDate.getMonth(); // 0 = Jan, 11 = Dec
+
+  cards.forEach(card => {
+      const cardMonth = parseInt(card.getAttribute('data-month'), 10);
+      
+      if (selectedYear > currentYear) {
+          // Future year: Hide everything
+          card.style.display = 'none';
+      } else if (selectedYear === currentYear) {
+          // Current year: Hide future months
+          if (cardMonth > currentMonth) {
+              card.style.display = 'none';
+          } else {
+              card.style.display = 'flex';
+          }
+      } else {
+          // Past year: Show all months
+          card.style.display = 'flex';
+      }
+  });
+}
+
+function loadCalendarYear(year) {
+  const title = document.getElementById('calendarYearTitle');
+  const container = document.getElementById('months-container');
+  const dropdown = document.getElementById('yearDropdown');
+  
+  // Hide dropdown
+  if (dropdown) dropdown.classList.remove('show');
+  
+  if (title && container) {
+      // Visual fading effect to simulate loading new archive data
+      container.style.opacity = '0.3';
+      title.innerHTML = `${year} Archives <i class="fa-solid fa-spinner fa-spin" style="font-size: 1rem; margin-left:10px; color:#ea1d24;"></i>`;
+      
+      // Simulate API call delay for effect
+      setTimeout(() => {
+          title.innerHTML = `${year} Archives`;
+          
+          // Apply time-based filtering before fading back in
+          filterMonthsForYear(year);
+          container.style.opacity = '1';
+          
+          // Re-shuffle images slightly to simulate completely new data
+          const images = container.querySelectorAll('.img-wrapper img');
+          images.forEach(img => {
+              let src = img.getAttribute('src');
+              if (src.includes('&sig=')) {
+                  src = src.replace(/&sig=\d+/, `&sig=${Math.floor(Math.random() * 1000)}`);
+              } else {
+                  src = src + `&sig=${Math.floor(Math.random() * 1000)}`;
+              }
+              img.src = src;
+          });
+          
+          showToast(`Loaded ${year} Archives`);
+      }, 800);
+  }
+}
+
+// Make functions globally available for inline onclick handlers
+window.toggleYearDropdown = toggleYearDropdown;
+window.loadCalendarYear = loadCalendarYear;
+window.filterMonthsForYear = filterMonthsForYear;
+
+// Image Rotation Logic
+let imageRotationInterval;
+
+function startImageRotation() {
+  // Clear any existing interval to prevent duplicates
+  if (imageRotationInterval) clearInterval(imageRotationInterval);
+  
+  imageRotationInterval = setInterval(() => {
+    // Only target visible cards
+    const visibleCards = Array.from(document.querySelectorAll('#months-container .newsletter-card')).filter(card => card.style.display !== 'none');
+    
+    // Pick 1 to 3 random cards to flip at a time so it feels organic
+    const numCardsToFlip = Math.floor(Math.random() * 3) + 1;
+    const cardsToFlip = [];
+    
+    for (let i = 0; i < numCardsToFlip; i++) {
+        if (visibleCards.length > 0) {
+            const randomIndex = Math.floor(Math.random() * visibleCards.length);
+            cardsToFlip.push(visibleCards.splice(randomIndex, 1)[0]);
+        }
+    }
+    
+    cardsToFlip.forEach(card => {
+        const images = card.querySelectorAll('.img-wrapper img');
+        if (images.length > 1) {
+            let activeIndex = 0;
+            // Find current active
+            images.forEach((img, index) => {
+                if (img.classList.contains('active')) activeIndex = index;
+            });
+            
+            // Remove active from current
+            images[activeIndex].classList.remove('active');
+            
+            // Apply active to next
+            const nextIndex = (activeIndex + 1) % images.length;
+            images[nextIndex].classList.add('active');
+        }
+    });
+  }, 2000); // Every 2 seconds flip multiple random cards
+}
+
+// =========================================
+// NEWSLETTER MODAL LOGIC (SINGLE MONTH)
+// =========================================
+
+function initializeNewsletterModal() {
+    const cards = document.querySelectorAll('#months-container .newsletter-card');
+    
+    // Add click listener to each card
+    cards.forEach((card, index) => {
+        card.addEventListener('click', () => {
+            openNewsletterModal(card, index);
+        });
+    });
+}
+
+function openNewsletterModal(card, index) {
+    const modal = document.getElementById('newsletterModal');
+    const container = document.getElementById('newsletterSingleContainer');
+    
+    if (!modal || !container) return;
+
+    const title = card.querySelector('h3').textContent;
+    const desc = card.querySelector('p').textContent;
+    const images = card.querySelectorAll('img');
+    
+    let imgHtml = '';
+    
+    // Add all images for swiping
+    images.forEach(img => {
+        imgHtml += `<img src="${img.src}" alt="${img.alt || title}" />`;
+    });
+
+    let navButtonsHtml = '';
+    // Only show nav buttons if there is more than 1 image
+    if (images.length > 1) {
+        navButtonsHtml = `
+            <button class="img-swipe-btn prev" onclick="scrollModalImages(-1, this)"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="img-swipe-btn next" onclick="scrollModalImages(1, this)"><i class="fa-solid fa-chevron-right"></i></button>
+        `;
+    }
+
+    let readSectionHtml = '';
+    if (title.toLowerCase() === 'january' || index === 0) {
+        readSectionHtml = `
+            <p><strong>Project Spotlight: Crostini Cafe</strong></p>
+            <p>We are thrilled to present our work on the Crostini Cafe for Mrs. Devjani (Civil + Interior). Completed with a budget of 1.2 Cr. over a sprawling 1250 Sq. ft. area, this space features a vibrant, nature-inspired wallpaper backdrop perfectly complemented by elegant golden-accented cafe seating.</p>
+            <br>
+            <p><strong>Our Services</strong><br>
+            <ul>
+                <li>Architecture & Interior Design</li>
+                <li>Construction & M.E.P</li>
+                <li>Landscape & Vastu</li>
+                <li>Estimation, Sanction & Completion Drawings</li>
+            </ul></p>
+            <br>
+            <p>As the fastest-growing tech-enabled design partner for your construction needs, ArchitectsHive guarantees a 7-day delivery on blueprints. Connect with us at our Madhu Vihar office to bring your next dream project to life!</p>
+        `;
+    } else {
+        readSectionHtml = `
+            <p>Welcome to the ${title} edition of the ArchitectsHive newsletter. In this issue, we dive deep into the essence of "${desc}", exploring the latest trends, our most recent accomplishments, and what the future holds for modern architectural design.</p>
+            <br>
+            <p>Our dedicated team has been pushing the boundaries of spatial creativity, focusing on sustainable materials, seamless indoor-outdoor transitioning, and bringing a touch of nature into urban environments. We have completed several milestone projects this month that reflect our commitment to excellence.</p>
+            <br>
+            <p>Stay tuned as we continue to craft spaces that inspire, function flawlessly, and stand the test of time. Thank you for being a part of our journey.</p>
+        `;
+    }
+
+    container.innerHTML = `
+        <div class="newsletter-slide">
+            <div class="newsletter-img-carousel-wrapper" style="position: relative; width: 100%; height: 85vh; min-height: 50vh; background: transparent;">
+                ${navButtonsHtml}
+                <div class="newsletter-slide-img-container" style="width: 100%; height: 100%; display: flex; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -ms-overflow-style: none; scrollbar-width: none;">
+                    ${imgHtml}
+                </div>
+                <div class="scroll-indicator" onclick="this.parentElement.parentElement.querySelector('.newsletter-slide-content-wrapper').scrollIntoView({behavior: 'smooth'})" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 15; cursor: pointer; color: #ffffff; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+            <div class="newsletter-slide-content-wrapper">
+                <h2 class="newsletter-slide-title">${title}</h2>
+                <p class="newsletter-slide-desc">${desc}</p>
+                <div class="newsletter-slide-text">
+                    ${readSectionHtml}
+                </div>
+            </div>
+        </div>
+    `;
+
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+}
+
+function closeNewsletterModal() {
+    const modal = document.getElementById('newsletterModal');
+    if (modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = ''; // Restore background scrolling
+        
+        // Clear content after animation
+        setTimeout(() => {
+            const container = document.getElementById('newsletterSingleContainer');
+            if (container) container.innerHTML = '';
+        }, 300);
+    }
+}
+
+// Make globally available
+window.openNewsletterModal = openNewsletterModal;
+window.closeNewsletterModal = closeNewsletterModal;
+window.initializeNewsletterModal = initializeNewsletterModal;
+
+// Custom scroll function for image carousel
+window.scrollModalImages = function(direction, btnElement) {
+    const wrapper = btnElement.parentElement;
+    const container = wrapper.querySelector('.newsletter-slide-img-container');
+    if(!container) return;
+    
+    // Scroll by the width of exactly one image
+    const clientWidth = container.clientWidth;
+    container.scrollBy({ left: direction * clientWidth, behavior: 'smooth' });
+};
+
