@@ -1,0 +1,175 @@
+<section class="newsletter-section" aria-label="Monthly Newsletter">
+    <div class="container">
+        <div class="section-header reveal active" style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 800; color: #1a1a1a;">
+                Our Monthly <span style="color: #ea1d24;">Newsletter</span>
+            </h2>
+            <p style="font-size: 1.1rem; color: #666; max-width: 600px; margin: 0.5rem auto 0;">
+                Stay updated with our latest architectural insights, interior trends, and construction milestones month by month.
+            </p>
+        </div>
+
+        <div class="calendar-wrapper">
+            <div class="calendar-top-bar">
+                <h3 class="calendar-year-title" id="calendarYearTitle">2026 News letter</h3>
+                <div class="year-dropdown-container">
+                    <button class="btn-load-previous btn-top-right" onclick="toggleYearDropdown()">
+                        Other Years <i class="fa-solid fa-calendar-days"></i>
+                    </button>
+                    <div class="year-dropdown-menu" id="yearDropdown">
+                        <button onclick="loadCalendarYear(2026)">2026 News letter</button>
+                        <button onclick="loadCalendarYear(2025)">2025 News letter</button>
+                        <button onclick="loadCalendarYear(2024)">2024 News letter</button>
+                        <button onclick="loadCalendarYear(2023)">2023 News letter</button>
+                    </div>
+                </div>
+            </div>
+            <div class="newsletter-grid" id="months-container">
+                <div class="newsletter-card" data-month="0">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://github.com/unknow-nnn/images/blob/main/E%20NEWLETTER%20nov-2.jpg.jpeg?raw=true" alt="January Newsletter 1">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>January</h3>
+                        <p>Project Spotlight: Crostini Cafe</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="1">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=600" alt="February Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=600" alt="February Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>February</h3>
+                        <p>Romantic Bedroom Interiors</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="2">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=600" alt="March Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" alt="March Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>March</h3>
+                        <p>Spring Construction Kickoffs</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="3">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=600" alt="April Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=600" alt="April Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>April</h3>
+                        <p>Fresh Living Room Themes</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="4">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=600" alt="May Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=600" alt="May Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>May</h3>
+                        <p>Modular Kitchen Masterpieces</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="5">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" alt="June Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600" alt="June Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>June</h3>
+                        <p>Summer Villa Exteriors</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="6">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=600" alt="July Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600" alt="July Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>July</h3>
+                        <p>Innovative Staircase Designs</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="7">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600" alt="August Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600" alt="August Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>August</h3>
+                        <p>Premium Office Workspaces</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="8">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600" alt="September Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&q=80&w=600" alt="September Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>September</h3>
+                        <p>Luxury Bathroom Makeovers</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="9">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600" alt="October Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1600210491369-0e791e8e2b8c?auto=format&fit=crop&q=80&w=600" alt="October Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>October</h3>
+                        <p>Commercial Facade Highlights</p>
+                    </div>
+                </div>      
+                
+                <div class="newsletter-card" data-month="10">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&q=80&w=600" alt="November Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=600" alt="November Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>November</h3>
+                        <p>Cozy Winter Interiors</p>
+                    </div>
+                </div>
+                
+                <div class="newsletter-card" data-month="11">
+                    <div class="img-wrapper">
+                        <img class="active" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" alt="December Newsletter 1">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=600" alt="December Newsletter 2">
+                    </div>
+                    <div class="newsletter-info">
+                        <h3>December</h3>
+                        <p>End of Year Showcase</p>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- End calendar-wrapper -->
+    </div>
+</section>
+
+<!-- Newsletter Modal Slider -->
+<div id="newsletterModal" class="newsletter-modal">
+    <div class="newsletter-modal-overlay" onclick="closeNewsletterModal()"></div>
+    <div class="newsletter-modal-content">
+        <button class="newsletter-close-btn" onclick="closeNewsletterModal()"><i class="fa-solid fa-xmark"></i></button>
+        
+        <div class="newsletter-slider-wrapper">
+            <div id="newsletterSingleContainer" class="newsletter-single-container" style="height: 100%;">
+                <!-- Single month content will be injected here by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>

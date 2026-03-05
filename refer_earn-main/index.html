@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refer a Friend | ArchitectsHive</title>
+
+    <!-- SEO & Meta Tags -->
+    <meta name="description"
+        content="Join the ArchitectsHive referral program. Refer friends for premium architectural design and earn rewards.">
+    <meta property="og:title" content="Refer a Friend | ArchitectsHive">
+    <meta property="og:description"
+        content="Invite friends to ArchitectsHive for premium design consultations and earn exclusive rewards.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://architectshive.com/refer">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=75&w=1200&auto=format&fit=crop">
+
+    <!-- Preload Critical Image -->
+    <!-- Preload Critical Image (Responsive) -->
+    <link rel="preload" as="image" href="im.avif" fetchpriority="high">
+
+    <!-- CSS -->
+    <style>
+        :root {
+            --primary-red: #ea1d24;
+            --hover-red: #c61218;
+            --dark-bg: #121212;
+            --card-bg: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --gradient-red: linear-gradient(135deg, #ea1d24 0%, #d41b22 100%);
+            /* CSS Variables for completely automated fluid scaling bounds */
+            --fluid-base-text: clamp(1rem, 0.9vw + 0.5rem, 1.15rem);
+            --fluid-padding: clamp(1rem, 3vw, 2.5rem);
+            --fluid-gap: clamp(1rem, 2vw, 2rem);
+            --fluid-radius: clamp(12px, 2vw, 28px);
+        }
+
+        /* Master Engine for Automatic Resizing */
+        html {
+            /* 1rem fluidly shifts between 12px (mobile) and 16px (desktop/laptop) */
+            /* This ensures everything using 'rem' naturally scales perfectly proportional */
+            font-size: clamp(12px, 0.4vw + 10px, 16px);
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8f9fa;
+            color: #1a1a1a;
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            background: url('im.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8rem clamp(1rem, 5vw, 1.5rem) 6rem !important;
+        }
+
+        /* Minimalist Card Design */
+        /* Enhanced Glassmorphism & Animations */
+        .referral-card-minimal {
+            background: rgba(255, 255, 255, 0.4);
+            /* Increased transparency */
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 28px;
+            padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 5vw, 2.5rem);
+            box-shadow:
+                0 20px 40px -10px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+            /* softer insert shadow to match transparency */
+            position: relative;
+            z-index: 1;
+            margin: 0 auto;
+            text-align: center;
+            overflow: hidden;
+            animation: heroEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            /* Removed floatCard animation */
+        }
+
+        @keyframes heroEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* FloatCard keyframes removed */
+
+        .minimal-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .minimal-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .minimal-header h1 span {
+            font-size: clamp(1.8rem, 7vw, 3.2rem) !important;
+            margin-top: clamp(6px, 2vw, 10px) !important;
+        }
+
+        .minimal-header p {
+            font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+            color: #555;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .minimal-form {
+            text-align: left;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: stretch;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .referral-divider {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 1;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .referral-divider::before,
+        .referral-divider::after {
+            content: '';
+            width: 1px;
+            flex: 1;
+            background: linear-gradient(to bottom, transparent, #000, transparent);
+            margin: 0.5rem 0;
+            min-height: 20px;
+            opacity: 0.5;
+        }
+
+        .input-group-minimal {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #ea1d24;
+            margin-bottom: 1rem;
+            letter-spacing: 1.2px;
+            opacity: 0.9;
+        }
+
+        /* Icon Input Styles (Unified Box Design) */
+        .input-icon-wrapper,
+        .phone-clean-wrapper {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 12px 16px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .input-icon-wrapper:focus-within,
+        .phone-clean-wrapper:focus-within {
+            border-color: #ea1d24;
+            box-shadow: 0 4px 15px rgba(234, 29, 36, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* Name Input Specifics */
+        .input-icon-wrapper .input-icon {
+            position: static;
+            transform: none !important;
+            margin-right: 12px;
+            color: #999;
+            font-size: 1.1rem;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .input-icon-wrapper:focus-within .input-icon {
+            color: #ea1d24;
+        }
+
+        .input-clean {
+            border: none;
+            padding: 0;
+            background: transparent;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            color: #333;
+            font-weight: 500;
+            font-family: 'Open Sans', sans-serif;
+            width: 100%;
+        }
+
+        .input-clean:focus {
+            outline: none;
+            border: none;
+            padding: 0;
+        }
+
+        .input-clean::placeholder {
+            color: #888;
+            font-weight: 400;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        /* Phone Input Specifics */
+        .phone-clean-wrapper .input-icon {
+            position: static;
+            transform: none !important;
+            margin-right: 12px;
+            color: #999;
+            font-size: 1.1rem;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .phone-clean-wrapper:focus-within .input-icon {
+            color: #ea1d24;
+        }
+
+        .phone-clean-wrapper .phone-prefix {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #111;
+            padding-right: 14px;
+            margin-right: 14px;
+            border-right: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            height: 20px;
+            white-space: nowrap;
+        }
+
+        .phone-clean-wrapper input {
+            border: none !important;
+            padding: 0 !important;
+            width: auto !important;
+            flex: 1;
+            background: transparent;
+            font-weight: 500;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .phone-clean-wrapper input::placeholder {
+            color: #888;
+            font-weight: 400;
+        }
+
+        .btn-minimal-submit {
+            width: 100%;
+            margin-top: 2.5rem;
+            padding: 18px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-minimal-submit:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(234, 29, 36, 0.3);
+            background: #ea1d24;
+        }
+
+        .btn-minimal-submit:active {
+            transform: translateY(-1px);
+        }
+
+        .checkbox-clean {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+            color: #555;
+            margin-top: 1.5rem;
+            font-weight: 500;
+        }
+
+        .checkbox-clean input {
+            accent-color: #ea1d24;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Success Overlay Adaptation */
+        .success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-overlay.active {
+            display: flex;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .success-content {
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .success-overlay.active .success-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Premium Paytm-style Checkmark Animation */
+        .paytm-animation-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .anim-checkmark {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 3;
+            stroke: #fff;
+            stroke-miterlimit: 10;
+            box-shadow: inset 0px 0px 0px #ea1d24;
+        }
+
+        .success-overlay.active .anim-checkmark {
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+        }
+
+        .anim-checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 2;
+            stroke-miterlimit: 10;
+            stroke: #ea1d24;
+            fill: none;
+        }
+
+        .success-overlay.active .anim-checkmark__circle {
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .anim-checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+        }
+
+        .success-overlay.active .anim-checkmark__check {
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes scale {
+
+            0%,
+            100% {
+                transform: none;
+            }
+
+            50% {
+                transform: scale3d(1.1, 1.1, 1);
+            }
+        }
+
+        @keyframes fill {
+            100% {
+                box-shadow: inset 0px 0px 0px 50px #ea1d24;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Desktop / Large Tablet adjustments (max-width: 1024px) */
+        @media(max-width: 1024px) {
+            .referral-card-minimal {
+                max-width: 95%;
+                padding: 3rem 2rem;
+            }
+
+            .form-grid {
+                gap: 1rem;
+            }
+
+            .minimal-header h1 {
+                font-size: 1.95rem;
+            }
+
+            .minimal-header h1 span {
+                font-size: 2.8rem;
+            }
+        }
+
+        /* Tablet and Below Core Breaks */
+        @media(max-width: 768px) {
+
+            /* Fallback overrides for tablet specific layout shifts not reachable simply with clamp */
+            .hero-section {
+                background-image: url('im.avif') !important;
+                padding: 100px 1rem 3rem !important;
+            }
+
+            .referral-card-minimal {
+                width: 100%;
+                max-width: 100%;
+                border-radius: 20px;
+                backdrop-filter: blur(10px) saturate(120%);
+                -webkit-backdrop-filter: blur(10px) saturate(120%);
+                padding: 2rem 1.2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .referral-divider {
+                flex-direction: row;
+                width: 100%;
+                margin: 0;
+            }
+
+            .referral-divider::before,
+            .referral-divider::after {
+                width: 100%;
+                height: 1px;
+                min-height: 1px;
+                background: linear-gradient(to right, transparent, #ccc, transparent);
+                margin: 0 0.5rem;
+            }
+
+            .input-icon-wrapper,
+            .phone-clean-wrapper {
+                min-height: 48px;
+                /* Thumb-friendly tap target */
+                padding: 12px 14px;
+            }
+
+            .btn-minimal-submit {
+                min-height: 48px;
+                /* Thumb-friendly tap target */
+                padding: 14px;
+            }
+        }
+
+        /* Device Specific Resizing (iPhone XR / iPhone SE) - without changing layout */
+        @media(max-width: 414px) {
+            body {
+                zoom: 0.9;
+                width: 111.12vw;
+                /* compensate zoom: 100/0.9 ≈ 111.11 – fills white gap */
+            }
+        }
+
+        @media(max-width: 375px) {
+            body {
+                zoom: 0.85;
+                width: 117.65vw;
+                /* compensate zoom: 100/0.85 ≈ 117.65 */
+            }
+        }
+
+        /* Ultra narrow fallback (320px) */
+        @media(max-width: 320px) {
+            body {
+                zoom: 0.75;
+                width: 133.34vw;
+                /* compensate zoom: 100/0.75 ≈ 133.33 */
+            }
+
+            .referral-card-minimal {
+                padding: 1.5rem 1rem;
+            }
+
+            .input-label {
+                font-size: 0.6rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .checkbox-clean {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* =====================================================
+           FIX: body zoom affects position:fixed elements in Chrome.
+           Counter-zoom the mobile panel & overlay to restore
+           full viewport coverage at each breakpoint.
+           Inverse: 1/0.9≈1.111 | 1/0.85≈1.176 | 1/0.75≈1.333
+           ===================================================== */
+        @media(max-width: 414px) {
+
+            .ahive-mobile-right-panel-menu-j8k2v,
+            .ahive-mobile-menu-overlay-background-x4n7g {
+                zoom: 1.112;
+            }
+        }
+
+        @media(max-width: 375px) {
+
+            .ahive-mobile-right-panel-menu-j8k2v,
+            .ahive-mobile-menu-overlay-background-x4n7g {
+                zoom: 1.177;
+            }
+        }
+
+        @media(max-width: 320px) {
+
+            .ahive-mobile-right-panel-menu-j8k2v,
+            .ahive-mobile-menu-overlay-background-x4n7g {
+                zoom: 1.334;
+            }
+        }
+    </style>
+
+    <!-- Google Fonts: Optimized (Reduced Weights + Blocking Load) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://media.giphy.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Header Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        media="print" onload="this.media='all'">
+
+    <script>document.documentElement.classList.add('js-enabled');</script>
+
+    <!-- Font Awesome (Deferred) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- App CSS (Render Blocking for Stability) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Responsive Header & Footer CSS -->
+    <link rel="stylesheet" href="../responsive-header.css">
+    <link rel="stylesheet" href="../user-session.css">
+    <link rel="stylesheet" href="../otp-verification.css">
+    <link rel="stylesheet" href="../notification-modal.css">
+    <link rel="stylesheet" href="../new_footer.css">
+    <link rel="stylesheet" href="newsletter.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../favicon/logo.png">
+
+    <!-- Lottie Player -->
+    <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
+</head>
+
+<body>
+
+    <!-- Main Header -->
+    <div id="header-container"></div>
+
+    <a href="#main-content" class="sr-only"
+        style="position:absolute; top:0; left:0; z-index:9999; padding:1em; background:#fff; color:#000;"
+        onfocus="this.style.position='static';this.style.width='auto';this.style.height='auto';this.style.clip='auto';">Skip
+        to content</a>
+
+    <main>
+        <!-- Hero / Main Section -->
+        <header class="hero-section" id="main-content">
+            <!-- Reduced complexity background shapes -->
+            <div class="hero-bg-shape shape-1"></div>
+            <div class="hero-bg-shape shape-2"></div>
+
+            <div class="container hero-container">
+                <div class="referral-card-minimal">
+                    <div class="minimal-header" style="margin-bottom: 3.5rem; text-align: center; position: relative;">
+
+                        <h1
+                            style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; line-height: 1.2; margin-bottom: 1.5rem; color: #000; letter-spacing: -1px;">
+                            Good architects are worth sharing,<br>
+                            <span
+                                style="display: block; color: #1a1a1a; font-size: 3.2rem; font-weight: 900; text-transform: uppercase; margin-top: 5px; text-shadow: 2px 2px 0px rgba(0,0,0,0.05);">Refer
+                                <span style="color: #ea1d24; -webkit-text-fill-color: #ea1d24;">A-Hive</span>!</span>
+                        </h1>
+
+                        <!-- Decorative Divider -->
+                        <div
+                            style="display: flex; align-items: center; justify-content: center; margin: 1.5rem auto; width: 60%; opacity: 0.8;">
+                            <span
+                                style="height: 1px; flex: 1; background: linear-gradient(to right, transparent, #000, transparent);"></span>
+                            <i class="fa-solid fa-gem" style="color: #ea1d24; margin: 0 15px; font-size: 0.9rem;"></i>
+                            <span
+                                style="height: 1px; flex: 1; background: linear-gradient(to right, transparent, #000, transparent);"></span>
+                        </div>
+
+                        <p
+                            style="font-size: 1.15rem; font-weight: 700; color: #000; margin-bottom: 0.4rem; font-family: 'Montserrat', sans-serif;">
+                            Have you experienced the services of ArchitectsHive?</p>
+                        <p style="font-size: 0.95rem; color: #111; font-weight: 500; font-style: italic;">We owe you a
+                            reference, kindly refer your friend.</p>
+                    </div>
+
+                    <form class="minimal-form" onsubmit="handleRegistrySubmit(event)">
+                        <div class="form-grid">
+                            <!-- Friend's Details -->
+                            <div class="input-group-minimal" style="margin-bottom:0;">
+                                <label class="input-label"><i class="fa-solid fa-user-plus"></i> FRIEND'S
+                                    DETAILS</label>
+
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-user input-icon"></i>
+                                    <input type="text" id="refereeNameHero" class="input-clean"
+                                        placeholder="Friend's Name" required>
+                                </div>
+
+                                <div class="phone-clean-wrapper" style="margin-top: 25px;">
+                                    <i class="fa-solid fa-phone input-icon"></i>
+                                    <span class="phone-prefix">+91</span>
+                                    <input type="tel" id="refereeNumberHero" class="input-clean"
+                                        style="padding-left:0 !important;" placeholder="Friend's Number" required
+                                        maxlength="10" pattern="[0-9]{10}"
+                                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);">
+                                </div>
+                            </div>
+
+                            <!-- Divider -->
+                            <div class="referral-divider">
+                                <span>Referred<br>By</span>
+                            </div>
+
+                            <!-- Referrer Details -->
+                            <div class="input-group-minimal" style="margin-bottom:0;">
+                                <label class="input-label"><i class="fa-solid fa-shield-halved"></i> YOUR
+                                    DETAILS</label>
+
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-user input-icon"></i>
+                                    <input type="text" id="referrerNameHero" class="input-clean" placeholder="Your Name"
+                                        required>
+                                </div>
+
+                                <div class="phone-clean-wrapper" style="margin-top: 25px;">
+                                    <i class="fa-solid fa-phone input-icon"></i>
+                                    <span class="phone-prefix">+91</span>
+                                    <input type="tel" id="referrerIdHero" class="input-clean"
+                                        style="padding-left:0 !important;" placeholder="Your Number" required
+                                        maxlength="10" pattern="[0-9]{10}"
+                                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Inputs for logic compatibility -->
+                        <div style="display:none;" aria-hidden="true">
+                            <select id="projectTypeHero">
+                                <option selected value="Residential Design">Residential Design</option>
+                                <option value="Commercial Complex">Commercial Complex</option>
+                                <option value="Interior Renovation">Interior Renovation</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; text-align: center;">
+                            <p style="font-size: 0.9rem; color: #555; font-weight: 500;">We request you for a good
+                                review for us on google.com: <a
+                                    href="https://www.google.com/maps/place/ArchitectsHive/@28.6369603,77.3002958,17z/data=!3m1!5s0x390cfb4c1cfaaa45:0xbbc95304a87ad5b4!4m8!3m7!1s0x390cfb3b59c3fd59:0x93d892655b4e58af!8m2!3d28.6369603!4d77.3028707!9m1!1b1!16s%2Fg%2F11y7hxkg95?entry=ttu&g_ep=EgoyMDI2MDIxOC4wIKXMDSoASAFQAw%3D%3D"
+                                    target="_blank"
+                                    style="color: #ea1d24; text-decoration: underline;">ArchitectsHive</a></p>
+                        </div>
+
+                        <button type="submit" class="btn-minimal-submit" id="registrySubmitBtn">
+                            <span class="btn-text">Submit Referral</span>
+                            <span class="btn-loader" style="display: none;"><i
+                                    class="fa-solid fa-circle-notch fa-spin"></i></span>
+                        </button>
+                    </form>
+
+                    <!-- Success Overlay -->
+                    <!-- Use existing styles/structure -->
+                    <div class="success-overlay" id="registrySuccess" style="display: none;">
+                        <div class="success-content">
+                            <div class="paytm-animation-icon">
+                                <svg class="anim-checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                                    <circle class="anim-checkmark__circle" cx="26" cy="26" r="25" fill="none" />
+                                    <path class="anim-checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                                </svg>
+                            </div>
+                            <h3>Referral Sent!</h3>
+                            <p>We've received your referral.</p>
+                            <button onclick="resetRegistry()">Send Another</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Referral Architectures / Plans Section -->
+        <!-- Details Registry Section (Moved Up) -->
+        <!-- Referral Architectures / Plans Section (Moved Down) -->
+
+        <!-- Split Expertise Section -->
+        <section class="infinite-expertise-triptych" id="expertise-trinity-viewport" aria-label="Our Expertise">
+
+            <!-- Architects Pane (Left - Dark Theme) -->
+            <div class="expertise-pillar-architects" id="architects-discipline-stream">
+                <div class="pane-header reveal">
+                    <div class="icon-box"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h2>We as <br><span class="text-gradient-red">Architects</span></h2>
+                    <p>Crafting the blueprint of your dreams with precision and structural integrity.</p>
+                </div>
+
+                <div class="pane-content">
+                    <div class="architect-scroll-track-responsive">
+                        <!-- ORIGINAL SET -->
+                        <!-- Plan 1 -->
+                        <div class="split-card dark-card">
+                            <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20architect/GROUND%20FLOOR.jpg.jpeg"
+                                class="split-card-img" alt="Architectural Planning" loading="lazy">
+                            <div class="split-card-body">
+                                <h3>Architectural Planning</h3>
+                            </div>
+                        </div>
+
+                        <!-- Plan 2 -->
+                        <div class="split-card dark-card featured">
+                            <div class="badge">Most Popular</div>
+                            <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20architect/sundar.png"
+                                class="split-card-img" alt="Residential Design" loading="lazy">
+                            <div class="split-card-body">
+                                <h3>Residential Design</h3>
+                            </div>
+                        </div>
+
+                        <!-- Plan 3 -->
+                        <div class="split-card dark-card">
+                            <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20architect/WhatsApp%20Image%202025-10-03%20at%2014.49.02_e639342f.jpg.jpeg"
+                                class="split-card-img" alt="3D Visualization" loading="lazy">
+                            <div class="split-card-body">
+                                <h3>3D Visualization</h3>
+                            </div>
+                        </div>
+
+                        <!-- Plan 4 -->
+                        <div class="split-card dark-card">
+                            <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20architect/Vikas%20Punia%20hapur%20front.png"
+                                class="split-card-img" alt="Modern Elevations" loading="lazy">
+                            <div class="split-card-body">
+                                <h3>Modern Elevations</h3>
+                            </div>
+                        </div>
+
+                        <!-- DUPLICATE SET FOR LOOP -->
+                        <!-- Plan 1 (Clone) -->
+                        <div class="split-card dark-card">
+                            <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20architect/GROUND%20FLOOR.jpg.jpeg"
+                                class="split-card-img" alt="Architectural Planning" loading="lazy">
+                            <div class="split-card-body">
+                                <h3>Architectural Planning</h3>
+                            </div>
+                        </div>
+
+                        <!-- Plan 2 (Clone) -->
+                        <div class="split-card dark-card featured">
+                            <div class="badge">Most Popular</div>
+                            <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20architect/sundar.png"
+                                class="split-card-img" alt="Residential Design" loading="lazy">
+                            <div class="split-card-body">
+                                <h3>Residential Design</h3>
+                            </div>
+                        </div>
+
+                        <!-- Plan 3 (Clone) -->
+                        <div class="split-card dark-card">
+                            <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20architect/WhatsApp%20Image%202025-10-03%20at%2014.49.02_e639342f.jpg.jpeg"
+                                class="split-card-img" alt="3D Visualization" loading="lazy">
+                            <div class="split-card-body">
+                                <h3>3D Visualization</h3>
+                            </div>
+                        </div>
+
+                        <!-- Plan 4 (Clone) -->
+                        <div class="split-card dark-card">
+                            <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20architect/Vikas%20Punia%20hapur%20front.png"
+                                class="split-card-img" alt="Modern Elevations" loading="lazy">
+                            <div class="split-card-body">
+                                <h3>Modern Elevations</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Construction Partner Pane (Middle - Slate Theme) -->
+            <div class="expertise-pillar-builders" id="builders-discipline-stream">
+                <div class="pane-header reveal">
+                    <div class="icon-box"><i class="fa-solid fa-helmet-safety"></i></div>
+                    <h2>We as a <br><span class="text-gradient-construction">Construction Partner</span></h2>
+                    <p>Building your vision from the ground up with unmatched quality and safety.</p>
+                </div>
+
+                <div class="pane-content">
+                    <div class="construction-scroll-wrapper-responsive">
+                        <div class="construction-scroll-track-responsive">
+                            <!-- ORIGINAL SET -->
+                            <!-- ORIGINAL SET -->
+                            <div class="split-card dark-card">
+                                <img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?q=80&w=800&auto=format&fit=crop"
+                                    class="split-card-img" alt="Structural Framework" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Structural Framework</h3>
+                                </div>
+                            </div>
+
+                            <div class="split-card dark-card">
+                                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=800&auto=format&fit=crop"
+                                    class="split-card-img" alt="Commercial Building" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Commercial Building</h3>
+                                </div>
+                            </div>
+
+                            <div class="split-card dark-card">
+                                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=800&auto=format&fit=crop"
+                                    class="split-card-img" alt="Project Management" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Project Management</h3>
+                                </div>
+                            </div>
+
+                            <div class="split-card dark-card">
+                                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop"
+                                    class="split-card-img" alt="On-site Execution" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>On-site Execution</h3>
+                                </div>
+                            </div>
+
+                            <!-- DUPLICATE SET FOR LOOP -->
+                            <div class="split-card dark-card">
+                                <img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?q=80&w=800&auto=format&fit=crop"
+                                    class="split-card-img" alt="Structural Framework" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Structural Framework</h3>
+                                </div>
+                            </div>
+
+                            <div class="split-card dark-card">
+                                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=800&auto=format&fit=crop"
+                                    class="split-card-img" alt="Commercial Building" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Commercial Building</h3>
+                                </div>
+                            </div>
+
+                            <div class="split-card dark-card">
+                                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=800&auto=format&fit=crop"
+                                    class="split-card-img" alt="Project Management" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Project Management</h3>
+                                </div>
+                            </div>
+
+                            <div class="split-card dark-card">
+                                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop"
+                                    class="split-card-img" alt="On-site Execution" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>On-site Execution</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interior Designers Pane (Right - Light Theme) -->
+            <div class="expertise-pillar-designers" id="designers-discipline-stream">
+                <div class="pane-header reveal">
+                    <div class="icon-box light"><i class="fa-solid fa-couch"></i></div>
+                    <h2>We as <br><span class="text-gradient-gold">Interior Designers</span></h2>
+                    <p>Curating spaces that tell your story through elegance and comfort.</p>
+                </div>
+
+                <div class="pane-content">
+                    <div class="interior-scroll-wrapper-responsive">
+                        <div class="interior-scroll-track-responsive">
+                            <!-- ORIGINAL SET -->
+                            <!-- Card 1 -->
+                            <div class="split-card light-card">
+                                <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20interior%20designers/Vikas%20Punia%207.jpeg"
+                                    class="split-card-img" alt="Modern Culinary Haven" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Modern Culinary Haven</h3>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="split-card light-card">
+                                <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20interior%20designers/Vikas%20Punia%208.jpeg"
+                                    class="split-card-img" alt="Utility & Bath Design" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Utility & Bath Design</h3>
+                                </div>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="split-card light-card">
+                                <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20interior%20designers/stairs.jpg.jpeg"
+                                    class="split-card-img" alt="Grand Staircase" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Grand Staircase</h3>
+                                </div>
+                            </div>
+
+                            <!-- Card 4 -->
+                            <div class="split-card light-card">
+                                <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20interior%20designers/WhatsApp%20Image%202025-08-16%20at%2015.47.15_4b962409.jpg.jpeg"
+                                    class="split-card-img" alt="Professional Workspace" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Professional Workspace</h3>
+                                </div>
+                            </div>
+
+                            <!-- DUPLICATE SET FOR LOOP -->
+                            <!-- Card 1 (Clone) -->
+                            <div class="split-card light-card">
+                                <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20interior%20designers/Vikas%20Punia%207.jpeg"
+                                    class="split-card-img" alt="Modern Culinary Haven" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Modern Culinary Haven</h3>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 (Clone) -->
+                            <div class="split-card light-card">
+                                <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20interior%20designers/Vikas%20Punia%208.jpeg"
+                                    class="split-card-img" alt="Utility & Bath Design" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Utility & Bath Design</h3>
+                                </div>
+                            </div>
+
+                            <!-- Card 3 (Clone) -->
+                            <div class="split-card light-card">
+                                <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20interior%20designers/stairs.jpg.jpeg"
+                                    class="split-card-img" alt="Grand Staircase" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Grand Staircase</h3>
+                                </div>
+                            </div>
+
+                            <!-- Card 4 (Clone) -->
+                            <div class="split-card light-card">
+                                <img src="https://raw.githubusercontent.com/unknow-nnn/images/main/we%20as%20an%20interior%20designers/WhatsApp%20Image%202025-08-16%20at%2015.47.15_4b962409.jpg.jpeg"
+                                    class="split-card-img" alt="Professional Workspace" loading="lazy">
+                                <div class="split-card-body">
+                                    <h3>Professional Workspace</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Section (Wavy Grid Design) -->
+        <section class="roadmap-section" aria-label="Project Roadmap">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Roadmap to <span class="text-gradient">Reality</span></h2>
+                    <div class="quote-wrapper">
+                        <p class="quote-line">"Every great structure begins with a clear roadmap</p>
+                        <p class="quote-line-staggered">— turning vision into reality, step by step."</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-wavy-container">
+                    <!-- SVG Container for the Line -->
+                    <div class="road-svg-container" id="svgContainer">
+                        <svg width="100%" height="100%" id="roadSvg">
+                            <defs>
+                                <linearGradient id="roadGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#ea1d24;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path id="roadPath" class="road-path" d="" />
+                        </svg>
+                    </div>
+
+                    <!-- Milestones Row 1 -->
+                    <div class="milestone m1" id="m1">
+                        <div class="milestone-point">
+                            <div class="step-number">1</div>
+                            <dotlottie-player
+                                src="https://assets-v2.lottiefiles.com/a/46ef1528-a41b-11ee-a79c-6b92c18b54d9/pwdgBFSy1c.lottie"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Hired</h3>
+                        <p>A-HIVE Onboarded</p>
+                    </div>
+
+                    <div class="milestone m2" id="m2">
+                        <div class="milestone-point">
+                            <div class="step-number">2</div>
+                            <dotlottie-player
+                                src="https://assets-v2.lottiefiles.com/a/23410eac-1162-11ee-bda4-73382a315c6d/NrDUtN4ZNL.lottie"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Concept</h3>
+                        <p>Finalization</p>
+                    </div>
+
+                    <div class="milestone m3" id="m3">
+                        <div class="milestone-point">
+                            <div class="step-number">3</div>
+                            <dotlottie-player
+                                src="https://assets-v2.lottiefiles.com/a/77fee152-1186-11ee-baf4-9b1ec70e3843/CUIffdvHLz.lottie"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Views</h3>
+                        <p>3D Visualization</p>
+                    </div>
+
+                    <div class="milestone m4" id="m4">
+                        <div class="milestone-point">
+                            <div class="step-number">4</div>
+                            <dotlottie-player src="https://assets2.lottiefiles.com/packages/lf20_w51pcehl.json"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Drawings</h3>
+                        <p>Working Details</p>
+                    </div>
+
+                    <div class="milestone m5" id="m5">
+                        <div class="milestone-point">
+                            <div class="step-number">5</div>
+                            <dotlottie-player
+                                src="https://assets-v2.lottiefiles.com/a/07847370-1176-11ee-9d23-6b8caec4e177/VXGpcHWiAj.lottie"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Execution</h3>
+                        <p>Site Kickoff</p>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="milestone m6" id="m6">
+                        <div class="milestone-point">
+                            <div class="step-number">6</div>
+                            <dotlottie-player
+                                src="https://assets-v2.lottiefiles.com/a/22eda1fc-117d-11ee-a54b-2315f5947cc1/CVU3ZiLoZd.lottie"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Vendors</h3>
+                        <p>Management</p>
+                    </div>
+
+                    <div class="milestone m7" id="m7">
+                        <div class="milestone-point">
+                            <div class="step-number">7</div>
+                            <dotlottie-player
+                                src="https://assets-v2.lottiefiles.com/a/02844c26-1188-11ee-b775-abf1ec13a159/gQrSG6WiEH.lottie"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Support</h3>
+                        <p>Audio/Video Assistance</p>
+                    </div>
+
+                    <div class="milestone m8" id="m8">
+                        <div class="milestone-point">
+                            <div class="step-number">8</div>
+                            <dotlottie-player
+                                src="https://assets-v2.lottiefiles.com/a/e5a7f8fc-1171-11ee-81c7-2764c67a9318/52AGOWOdi5.lottie"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Visits</h3>
+                        <p>Regular Site-Visits</p>
+                    </div>
+
+                    <div class="milestone m9" id="m9">
+                        <div class="milestone-point">
+                            <div class="step-number">9</div>
+                            <dotlottie-player
+                                src="https://assets-v2.lottiefiles.com/a/1b46c34e-706d-11ee-b5f2-9ba051489154/tWHjhch3xT.lottie"
+                                background="transparent" speed="1" style="width: 70px; height: 70px;" loop
+                                autoplay></dotlottie-player>
+                        </div>
+                        <h3>Completion</h3>
+                        <p>Proud Presentation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <div id="newsletter-container"></div>
+
+        <!-- Ending Message Section -->
+        <section class="ending-message-section"
+            style="text-align: center; padding: 1.5rem 1.5rem 4rem; background: linear-gradient(to bottom, #f8f9fa, #ffffff);">
+            <div class="container">
+                <h2
+                    style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 800; color: #1a1a1a; margin-bottom: 1.2rem; letter-spacing: -0.5px;">
+                    We work to make your dreams to <span
+                        style="color: #ea1d24; text-transform: uppercase;">reality</span>.
+                </h2>
+                <p
+                    style="font-size: 1.25rem; font-weight: 500; color: #444; max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                    <span style="color: #ea1d24; font-size: 1.6rem; font-weight: 800;">Refer</span> us to your <span
+                        style="color: #ea1d24; font-size: 1.6rem; font-weight: 800;">friend</span> & <span
+                        style="color: #ea1d24; font-size: 1.6rem; font-weight: 800;">family</span> so we can build their
+                    <span style="color: #ea1d24; font-size: 1.6rem; font-weight: 800;">dreams too</span>
+                </p>
+                <div style="margin-top: 2.5rem;">
+                    <a href="#main-content"
+                        style="display: inline-flex; align-items: center; justify-content: center; padding: 15px 35px; background: #1a1a1a; color: white; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 1.05rem; transition: all 0.3s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.1);"
+                        onmouseover="this.style.background='#ea1d24'; this.style.transform='translateY(-3px)'"
+                        onmouseout="this.style.background='#1a1a1a'; this.style.transform='translateY(0)'">
+                        Refer A-Hive <i class="fa-solid fa-arrow-up" style="margin-left: 10px;"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+
+    <!-- Details Registry Section -->
+
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-check-circle"></i> Link copied!
+    </div>
+
+    <!-- Mermaid.js for Flowchart -->
+
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <script src="../load-header.js"></script>
+    <script src="../load-footer.js"></script>
+</body>
+
+</html>
